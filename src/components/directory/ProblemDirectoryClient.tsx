@@ -53,6 +53,8 @@ export function ProblemDirectoryClient({
   const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyLevel | "all">("all");
   const [selectedStatus, setSelectedStatus] = useState<ProgressStatus | "all">("all");
   const [selectedTag, setSelectedTag] = useState<string>("all");
+  const [page, setPage] = useState<number>(1);
+  const PAGE_SIZE = 25;
 
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -109,6 +111,12 @@ export function ProblemDirectoryClient({
   ]);
 
   const dailySolved = progressMap[dailyProblem.slug]?.status === "solved";
+  const totalPages = Math.max(1, Math.ceil(filteredProblems.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedProblems = filteredProblems.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -116,6 +124,7 @@ export function ProblemDirectoryClient({
     setSelectedDifficulty("all");
     setSelectedStatus("all");
     setSelectedTag("all");
+    setPage(1);
   };
 
   return (
@@ -343,7 +352,7 @@ export function ProblemDirectoryClient({
                   </td>
                 </tr>
               ) : (
-                filteredProblems.map((problem) => {
+                paginatedProblems.map((problem) => {
                   const pState = progressMap[problem.slug]?.status ?? "todo";
                   return (
                     <tr
@@ -414,6 +423,45 @@ export function ProblemDirectoryClient({
             </tbody>
           </table>
         </div>
+
+        {/* Pagination Bar */}
+        {filteredProblems.length > 0 && (
+          <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] flex flex-wrap items-center justify-between gap-3 text-[14px]">
+            <span className="text-[var(--ink-secondary)]">
+              Showing{" "}
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                {(safePage - 1) * PAGE_SIZE + 1}–
+                {Math.min(safePage * PAGE_SIZE, filteredProblems.length)}
+              </strong>{" "}
+              of{" "}
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                {filteredProblems.length}
+              </strong>{" "}
+              problems
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="h-8 px-3 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] font-medium text-[var(--ink-primary)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              <span className="font-mono text-[13.5px] text-[var(--ink-secondary)] px-2">
+                Page {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="h-8 px-3 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] font-medium text-[var(--ink-primary)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </main>
   );

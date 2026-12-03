@@ -1,12 +1,14 @@
-import { PROBLEMS_CATALOG } from "@/data/problemsCatalog";
+import generatedCatalog from "@/data/generatedCatalog.json";
 import type { ProblemRecord, ProblemSummary } from "@/lib/types";
 
+const ALL_PROBLEMS = generatedCatalog as unknown as ProblemRecord[];
+
 export function getAllProblems(): ProblemRecord[] {
-  return PROBLEMS_CATALOG;
+  return ALL_PROBLEMS;
 }
 
 export function getAllProblemSummaries(): ProblemSummary[] {
-  return PROBLEMS_CATALOG.map((p) => ({
+  return ALL_PROBLEMS.map((p) => ({
     id: p.id,
     slug: p.slug,
     ordinal: p.ordinal,
@@ -21,13 +23,9 @@ export function getAllProblemSummaries(): ProblemSummary[] {
 }
 
 export function getProblemBySlug(slug: string): ProblemRecord | undefined {
-  return PROBLEMS_CATALOG.find((p) => p.slug === slug);
+  return ALL_PROBLEMS.find((p) => p.slug === slug);
 }
 
-/**
- * Deterministic UTC daily problem selector so every visitor sees the same
- * "Daily Data Problem" on a given UTC calendar day even without a DB round-trip.
- */
 export function getDailyProblemSummary(utcDateIso: string): ProblemSummary {
   const summaries = getAllProblemSummaries();
   let hash = 0;

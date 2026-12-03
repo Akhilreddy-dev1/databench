@@ -3,30 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* 1. Primary Canvas (Warm Alabaster) */
-  --bg-canvas: #FAF9F6;
+  /* 1. Primary Canvas (Richer Warm Editorial Stone for crisp card depth) */
+  --bg-canvas: #EFECE6;
 
-  /* 2. Secondary Surface & Ink (Crisp White + Deep Slate-Charcoal) */
+  /* 2. Secondary Surface & Ink (Pure White + Deep Charcoal-Black Ink) */
   --bg-surface: #FFFFFF;
-  --bg-surface-subtle: #F4F3EF;
-  --border-hairline: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --ink-primary: #18181B;
-  --ink-secondary: #3F3F46;
+  --bg-surface-subtle: #E7E4DC;
+  --border-hairline: #D4D0C7;
+  --border-strong: #A8A29E;
+  --ink-primary: #09090B;
+  --ink-secondary: #27272A;
   --ink-muted: #52525B;
 
-  /* 3. Single Highlight / Accent (Deep Forest Emerald) */
-  --accent-primary: #0F766E;
-  --accent-hover: #115E59;
+  /* 3. Single Highlight / Accent (Rich Deep Forest Emerald) */
+  --accent-primary: #047857;
+  --accent-hover: #065F46;
   --accent-foreground: #FFFFFF;
-  --accent-tint: rgba(15, 118, 110, 0.08);
-  --accent-border: rgba(15, 118, 110, 0.28);
-  --accent-ring: rgba(15, 118, 110, 0.35);
+  --accent-tint: rgba(4, 120, 87, 0.11);
+  --accent-border: rgba(4, 120, 87, 0.36);
+  --accent-ring: rgba(4, 120, 87, 0.40);
 
   /* Scoped Diff & Execution Diagnostics Only (Burnt Terracotta & Forest Emerald) */
-  --diff-match-bg: rgba(15, 118, 110, 0.08);
-  --diff-match-ink: #0F766E;
-  --diff-mismatch-bg: rgba(194, 65, 12, 0.10);
+  --diff-match-bg: rgba(4, 120, 87, 0.11);
+  --diff-match-ink: #047857;
+  --diff-mismatch-bg: rgba(194, 65, 12, 0.12);
   --diff-mismatch-border: #C2410C;
   --diff-mismatch-ink: #9A3412;
 

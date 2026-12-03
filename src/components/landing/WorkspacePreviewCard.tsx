@@ -235,8 +235,14 @@ export function WorkspacePreviewCard() {
 
         {/* Right Code + Diff Output */}
         <div className="lg:col-span-7 flex flex-col">
-          <div className="p-5 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] overflow-x-auto">
-            <pre className="font-mono text-[13.5px] leading-[1.6] text-[var(--ink-primary)]">
+          <div className="px-5 py-2.5 bg-[#0E1013] border-b border-[#262932] flex items-center justify-between font-mono text-[13px] text-[#A1A1AA]">
+            <span className="text-[#F4F4F5] font-medium">
+              {activeTrack === "sql" ? "query.sql" : "solution.py"}
+            </span>
+            <span className="text-[#34D399]">IntelliSense Active</span>
+          </div>
+          <div className="p-5 bg-[#14161A] border-b border-[#262932] overflow-x-auto">
+            <pre className="font-mono text-[13.5px] leading-[1.6] text-[#F4F4F5]">
               <code>{current.code}</code>
             </pre>
           </div>
