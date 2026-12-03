@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 1. Primary Canvas (Warm Alabaster) */
+  --bg-canvas: #FAF9F6;
+
+  /* 2. Secondary Surface & Ink (Crisp White + Deep Slate-Charcoal) */
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F4F3EF;
+  --border-hairline: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --ink-primary: #18181B;
+  --ink-secondary: #3F3F46;
+  --ink-muted: #52525B;
+
+  /* 3. Single Highlight / Accent (Deep Forest Emerald) */
+  --accent-primary: #0F766E;
+  --accent-hover: #115E59;
+  --accent-foreground: #FFFFFF;
+  --accent-tint: rgba(15, 118, 110, 0.08);
+  --accent-border: rgba(15, 118, 110, 0.28);
+  --accent-ring: rgba(15, 118, 110, 0.35);
+
+  /* Scoped Diff & Execution Diagnostics Only (Burnt Terracotta & Forest Emerald) */
+  --diff-match-bg: rgba(15, 118, 110, 0.08);
+  --diff-match-ink: #0F766E;
+  --diff-mismatch-bg: rgba(194, 65, 12, 0.10);
+  --diff-mismatch-border: #C2410C;
+  --diff-mismatch-ink: #9A3412;
+
+  /* Semantic Component Tokens */
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--accent-foreground);
+  --secondary: var(--bg-surface-subtle);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--bg-surface-subtle);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--accent-tint);
+  --accent-foreground: var(--accent-primary);
+  --destructive: #C2410C;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--border-hairline);
+  --input: var(--border-hairline);
+  --ring: var(--accent-primary);
+  --radius: 0.375rem;
+}
+
+.dark {
+  /* 1. Primary Canvas (Deep Charcoal) */
+  --bg-canvas: #111214;
+
+  /* 2. Secondary Surface & Ink (Elevated Slate + Crisp Off-White Ink) */
+  --bg-surface: #1A1C20;
+  --bg-surface-subtle: #22252A;
+  --border-hairline: #2A2D34;
+  --border-strong: #3A3E47;
+  --ink-primary: #F4F4F5;
+  --ink-secondary: #D4D4D8;
+  --ink-muted: #A1A1AA;
+
+  /* 3. Single Highlight / Accent (High-Contrast Emerald) */
+  --accent-primary: #10B981;
+  --accent-hover: #34D399;
+  --accent-foreground: #111214;
+  --accent-tint: rgba(16, 185, 129, 0.12);
+  --accent-border: rgba(16, 185, 129, 0.32);
+  --accent-ring: rgba(16, 185, 129, 0.40);
+
+  /* Scoped Diff & Execution Diagnostics Only */
+  --diff-match-bg: rgba(16, 185, 129, 0.12);
+  --diff-match-ink: #34D399;
+  --diff-mismatch-bg: rgba(234, 88, 12, 0.16);
+  --diff-mismatch-border: #EA580C;
+  --diff-mismatch-ink: #FDBA74;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-emerald-accent: var(--accent-primary);
+  --color-emerald-hover: var(--accent-hover);
+  --color-emerald-fg: var(--accent-foreground);
+  --color-emerald-tint: var(--accent-tint);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border-hairline);
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-tint);
+  color: var(--accent-primary);
+}
+
+/* Clean custom scrollbars for split-pane drawers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Editorial Markdown Prose Styling (16px body, 14px tables/code minimum) */
+.editorial-prose {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-primary);
+}
+
+.editorial-prose p {
+  margin-bottom: 1rem;
+}
+
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.editorial-prose h3 {
+  font-size: 1.125rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.375rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.375rem;
+}
+
+.editorial-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  color: var(--ink-primary);
+}
+
+.editorial-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.375rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-hairline);
+}
+
+.editorial-prose th {
+  background-color: var(--bg-surface-subtle);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.editorial-prose td {
+  padding: 0.55rem 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
 }

@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DataBench
 
-## Getting Started
+Free, open-source, browser-native coding practice platform for Data Science & Machine Learning covering **NumPy**, **Pandas**, **SQL (DuckDB-Wasm)**, and **Scikit-learn**.
 
-First, run the development server:
+## Key Features
+- **Zero-Cost In-Browser Execution:** Python (`NumPy`, `Pandas`, `Scikit-learn`) runs in an isolated Pyodide Web Worker; SQL runs in an isolated DuckDB-Wasm Web Worker with a hard 10-second timeout and instant **Cancel Run** protection.
+- **Side-by-Side Output Diff Table:** Failing DataFrames, NumPy arrays, and SQL result sets render side-by-side (`Your Output` vs `Expected Output`) highlighting mismatched rows, columns, dtypes, and cells.
+- **Interactive Data Sandbox (`/sandbox`):** Experiment freely with preloaded datasets (`ecommerce_orders.csv`, `titanic.csv`, `iris.csv`, `saas_sales_logs.csv`) in Python or DuckDB SQL.
+- **Daily Data Problem & Activity Heatmap:** Deterministic UTC daily challenge card with streak tracking and a 20-week contribution heatmap.
+- **Editorial & Community Notes:** Official editorials with revealable verified solutions plus a community notes feed with approach tags, complexity notes, and upvotes.
+- **Strict Three-Color Editorial Design:** Warm alabaster (`#FAF9F6`) / pure white (`#FFFFFF`) / Deep Forest Emerald (`#0F766E`) in light mode, and `#111214` / `#1A1C20` / `#10B981` in dark mode—zero purple gradients and zero emojis.
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The application works out-of-the-box with local draft/progress persistence even before configuring Neon Postgres.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connecting Neon Serverless Postgres
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Copy `.env.example` to `.env.local` and set `DATABASE_URL`.
+2. Push the Drizzle schema to Neon:
+   ```bash
+   pnpm db:push
+   ```
+3. Verify 100% of problem solutions locally and seed Neon:
+   ```bash
+   python scripts/ingest/solution_verifier.py
+   python scripts/ingest/seed_neon.py
+   ```
