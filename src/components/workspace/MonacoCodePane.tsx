@@ -120,6 +120,9 @@ export function MonacoCodePane({
 
   const handleMount: OnMount = (editor, monaco) => {
     editorRef.current = editor;
+    editor.layout();
+    requestAnimationFrame(() => editor.layout());
+    setTimeout(() => editor.layout(), 80);
 
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
       runCbRef.current();
@@ -156,16 +159,17 @@ export function MonacoCodePane({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-canvas)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-canvas)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
             <span>Reset Code</span>
           </button>
         </div>
       </div>
 
       <div ref={containerRef} className="flex-1 min-h-0 w-full relative overflow-hidden">
-        <Editor
+        <div className="absolute inset-0">
+          <Editor
           height="100%"
           width="100%"
           language={language}
@@ -196,6 +200,7 @@ export function MonacoCodePane({
             overviewRulerBorder: false,
           }}
         />
+        </div>
       </div>
     </div>
   );

@@ -44,7 +44,6 @@
   --muted: var(--bg-surface-subtle);
   --muted-foreground: var(--ink-muted);
   --accent: var(--accent-tint);
-  --accent-foreground: var(--accent-primary);
   --destructive: #C2410C;
   --destructive-foreground: #FFFFFF;
   --border: var(--border-hairline);

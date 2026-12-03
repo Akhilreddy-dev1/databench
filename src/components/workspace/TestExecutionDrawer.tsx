@@ -56,11 +56,11 @@ export function TestExecutionDrawer({
     <div className="h-full w-full flex flex-col bg-[var(--bg-surface)] min-h-0 overflow-hidden">
       {/* Drawer Header & Execution Buttons */}
       <div className="h-12 shrink-0 px-4 border-b border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab("testcases")}
-            className={`h-8 px-3 rounded-[5px] text-[13.5px] font-medium transition-colors cursor-pointer ${
+            className={`h-8 px-3 rounded-[5px] text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === "testcases"
                 ? "bg-[var(--bg-surface)] text-[var(--accent-primary)] border border-[var(--border-hairline)]"
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -71,7 +71,7 @@ export function TestExecutionDrawer({
           <button
             type="button"
             onClick={() => setActiveTab("result")}
-            className={`h-8 px-3 rounded-[5px] text-[13.5px] font-medium transition-colors cursor-pointer ${
+            className={`h-8 px-3 rounded-[5px] text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === "result"
                 ? "bg-[var(--bg-surface)] text-[var(--accent-primary)] border border-[var(--border-hairline)]"
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
