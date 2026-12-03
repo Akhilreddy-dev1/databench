@@ -2,125 +2,149 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Default: Grounded Dark Surface Hierarchy (no pure black, no beige/terracotta, no neon) */
 :root {
-  /* 1. Primary Canvas (Richer Warm Editorial Stone for crisp card depth) */
-  --bg-canvas: #EFECE6;
+  --bg-base: #0e1013;
+  --bg-surface: #15181e;
+  --bg-elevated: #1c2028;
 
-  /* 2. Secondary Surface & Ink (Pure White + Deep Charcoal-Black Ink) */
-  --bg-surface: #FFFFFF;
-  --bg-surface-subtle: #E7E4DC;
-  --border-hairline: #D4D0C7;
-  --border-strong: #A8A29E;
-  --ink-primary: #09090B;
-  --ink-secondary: #27272A;
-  --ink-muted: #52525B;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  /* 3. Single Highlight / Accent (Rich Deep Forest Emerald) */
-  --accent-primary: #047857;
-  --accent-hover: #065F46;
-  --accent-foreground: #FFFFFF;
-  --accent-tint: rgba(4, 120, 87, 0.11);
-  --accent-border: rgba(4, 120, 87, 0.36);
-  --accent-ring: rgba(4, 120, 87, 0.40);
+  --text-primary: #f2f4f8;
+  --text-secondary: #9aa2b1;
 
-  /* Scoped Diff & Execution Diagnostics Only (Burnt Terracotta & Forest Emerald) */
-  --diff-match-bg: rgba(4, 120, 87, 0.11);
-  --diff-match-ink: #047857;
-  --diff-mismatch-bg: rgba(194, 65, 12, 0.12);
-  --diff-mismatch-border: #C2410C;
-  --diff-mismatch-ink: #9A3412;
+  --accent-solid: #e2e8f0;
+  --accent-text: #0e1013;
 
-  /* Semantic Component Tokens */
-  --background: var(--bg-canvas);
-  --foreground: var(--ink-primary);
+  /* App Token Aliases */
+  --bg-canvas: var(--bg-base);
+  --bg-surface-subtle: var(--bg-elevated);
+  --border-hairline: var(--border-subtle);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: #cbd2de;
+  --ink-muted: var(--text-secondary);
+
+  --accent-primary: var(--accent-solid);
+  --accent-hover: #cbd5e1;
+  --accent-foreground: var(--accent-text);
+  --accent-tint: rgba(226, 232, 240, 0.10);
+  --accent-border: rgba(226, 232, 240, 0.24);
+  --accent-ring: rgba(226, 232, 240, 0.32);
+
+  /* Scoped Diff & Execution Status Only */
+  --diff-match-bg: rgba(52, 211, 153, 0.12);
+  --diff-match-ink: #6ee7b7;
+  --diff-mismatch-bg: rgba(239, 68, 68, 0.14);
+  --diff-mismatch-border: rgba(239, 68, 68, 0.45);
+  --diff-mismatch-ink: #fca5a5;
+
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
   --card: var(--bg-surface);
-  --card-foreground: var(--ink-primary);
-  --popover: var(--bg-surface);
-  --popover-foreground: var(--ink-primary);
-  --primary: var(--accent-primary);
-  --primary-foreground: var(--accent-foreground);
-  --secondary: var(--bg-surface-subtle);
-  --secondary-foreground: var(--ink-primary);
-  --muted: var(--bg-surface-subtle);
-  --muted-foreground: var(--ink-muted);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-solid);
+  --primary-foreground: var(--accent-text);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--text-secondary);
   --accent: var(--accent-tint);
-  --destructive: #C2410C;
-  --destructive-foreground: #FFFFFF;
-  --border: var(--border-hairline);
-  --input: var(--border-hairline);
-  --ring: var(--accent-primary);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent-solid);
   --radius: 0.375rem;
 }
 
-.dark {
-  /* 1. Primary Canvas (Deep Charcoal) */
-  --bg-canvas: #111214;
+/* Optional Crisp Neutral Light Mode (cool slate, never beige/terracotta) */
+.light {
+  --bg-base: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceff4;
 
-  /* 2. Secondary Surface & Ink (Elevated Slate + Crisp Off-White Ink) */
-  --bg-surface: #1A1C20;
-  --bg-surface-subtle: #22252A;
-  --border-hairline: #2A2D34;
-  --border-strong: #3A3E47;
-  --ink-primary: #F4F4F5;
-  --ink-secondary: #D4D4D8;
-  --ink-muted: #A1A1AA;
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
 
-  /* 3. Single Highlight / Accent (High-Contrast Emerald) */
-  --accent-primary: #10B981;
-  --accent-hover: #34D399;
-  --accent-foreground: #111214;
-  --accent-tint: rgba(16, 185, 129, 0.12);
-  --accent-border: rgba(16, 185, 129, 0.32);
-  --accent-ring: rgba(16, 185, 129, 0.40);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
 
-  /* Scoped Diff & Execution Diagnostics Only */
-  --diff-match-bg: rgba(16, 185, 129, 0.12);
-  --diff-match-ink: #34D399;
-  --diff-mismatch-bg: rgba(234, 88, 12, 0.16);
-  --diff-mismatch-border: #EA580C;
-  --diff-mismatch-ink: #FDBA74;
+  --accent-solid: #0f172a;
+  --accent-text: #f8fafc;
+
+  --bg-canvas: var(--bg-base);
+  --bg-surface-subtle: var(--bg-elevated);
+  --border-hairline: var(--border-subtle);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: #334155;
+  --ink-muted: var(--text-secondary);
+
+  --accent-primary: var(--accent-solid);
+  --accent-hover: #1e293b;
+  --accent-foreground: var(--accent-text);
+  --accent-tint: rgba(15, 23, 42, 0.07);
+  --accent-border: rgba(15, 23, 42, 0.22);
+  --accent-ring: rgba(15, 23, 42, 0.28);
+
+  --diff-match-bg: rgba(16, 185, 129, 0.10);
+  --diff-match-ink: #047857;
+  --diff-mismatch-bg: rgba(220, 38, 38, 0.09);
+  --diff-mismatch-border: rgba(220, 38, 38, 0.40);
+  --diff-mismatch-ink: #b91c1c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-surface-subtle: var(--bg-surface-subtle);
-  --color-hairline: var(--border-hairline);
-  --color-border-strong: var(--border-strong);
-  --color-ink: var(--ink-primary);
-  --color-ink-secondary: var(--ink-secondary);
-  --color-ink-muted: var(--ink-muted);
-  --color-emerald-accent: var(--accent-primary);
-  --color-emerald-hover: var(--accent-hover);
-  --color-emerald-fg: var(--accent-foreground);
-  --color-emerald-tint: var(--accent-tint);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
-  border-color: var(--border-hairline);
+  border-color: var(--border-subtle);
 }
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.625;
+  font-size: 15.5px;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-::selection {
-  background-color: var(--accent-tint);
-  color: var(--accent-primary);
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
-/* Clean custom scrollbars for split-pane drawers */
+.btn-primary {
+  background: var(--accent-solid);
+  color: var(--accent-text);
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+::selection {
+  background-color: var(--accent-tint);
+  color: var(--text-primary);
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -136,14 +160,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
+  background: var(--text-secondary);
 }
 
-/* Editorial Markdown Prose Styling (16px body, 14px tables/code minimum) */
 .editorial-prose {
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.68;
-  color: var(--ink-primary);
+  color: var(--text-primary);
 }
 
 .editorial-prose p {
@@ -155,7 +178,7 @@ body {
 .editorial-prose h4 {
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  color: var(--text-primary);
   margin-top: 1.5rem;
   margin-bottom: 0.65rem;
 }
@@ -185,19 +208,19 @@ body {
 .editorial-prose code:not(pre code) {
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  background-color: var(--bg-surface-subtle);
-  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
-  color: var(--ink-primary);
+  color: var(--text-primary);
 }
 
 .editorial-prose pre {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.55;
-  background-color: var(--bg-surface-subtle);
-  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
   border-radius: 0.375rem;
   padding: 1rem 1.25rem;
   overflow-x: auto;
@@ -209,21 +232,21 @@ body {
   border-collapse: collapse;
   font-size: 0.875rem;
   margin-bottom: 1.25rem;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-subtle);
 }
 
 .editorial-prose th {
-  background-color: var(--bg-surface-subtle);
+  background-color: var(--bg-elevated);
   font-weight: 600;
   text-align: left;
   padding: 0.625rem 0.875rem;
-  border-bottom: 1px solid var(--border-hairline);
-  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
 }
 
 .editorial-prose td {
   padding: 0.55rem 0.875rem;
-  border-bottom: 1px solid var(--border-hairline);
-  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
 }
